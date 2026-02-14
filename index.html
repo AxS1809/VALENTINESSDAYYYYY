@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shayaali 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffb6d9, #ff4d6d);
+        font-family: 'Comic Sans MS', cursive;
+        text-align: center;
+    }
+
+    h1 {
+        color: white;
+        font-size: 3rem;
+        margin-bottom: 30px;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    .buttons {
+        position: relative;
+        height: 250px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.25s ease;
+    }
+
+    #yesBtn {
+        background-color: white;
+        color: #ff4d6d;
+        left: 35%;
+        box-shadow: 0 0 15px white;
+    }
+
+    #noBtn {
+        background-color: #333;
+        color: white;
+        left: 55%;
+        top: 0;
+    }
+
+    .message {
+        display: none;
+        font-size: 2rem;
+        color: white;
+        margin-top: 20px;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: white;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div>
+    <h1>Shayaali 💕 Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 🥰</button>
+        <button id="noBtn">No 😭</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+        SHAYAALI SAID YESSSS YAYAYA 😭💖✨  
+        I’m the luckiest person everrr 🥰
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveMessage = document.getElementById("loveMessage");
+
+    function moveButton() {
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    // Jump when mouse gets close
+    document.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+        const distance = Math.hypot(
+            e.clientX - (rect.left + rect.width/2),
+            e.clientY - (rect.top + rect.height/2)
+        );
+
+        if (distance < 100) {
+            moveButton();
+        }
+    });
+
+    // Also jump if somehow clicked
+    noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveButton();
+    });
+
+    // Yes button click
+    yesBtn.addEventListener("click", () => {
+        loveMessage.style.display = "block";
+    });
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
